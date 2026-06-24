@@ -1,0 +1,39 @@
+{
+  "name": "brokerage-triage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Insurance brokerage message-triage & action-tracking system (Gmail -> Claude -> dashboard, human-in-the-loop).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').cpSync('src/db/schema.sql','dist/db/schema.sql');require('fs').cpSync('src/dashboard/public','dist/dashboard/public',{recursive:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/db/seed.ts",
+    "cron:renew-watch": "tsx src/cron/renewWatch.ts",
+    "cron:digest": "tsx src/cron/digest.ts",
+    "cron:sla": "tsx src/cron/sla.ts",
+    "cron:reconcile": "tsx src/cron/reconcile.ts",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.0",
+    "googleapis": "^144.0.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
