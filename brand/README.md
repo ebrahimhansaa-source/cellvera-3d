@@ -1,0 +1,38 @@
+# ALPHA — brand + pen label
+
+Read `SPEC.md` first: it carries the production numbers and the five
+measurements needed to make these files final.
+
+```
+marks/     mark-alpha.svg       wolf whose brow + muzzle form a capital A
+           mark-apex.svg        solid front-facing wolf head
+           mark-clinical.svg    single-weight monoline wolf
+           wordmark-*.svg       outlined geometric wordmarks (no font needed)
+pen/       sticker-noir.svg     print files: #artwork / #dieline / #guides
+           sticker-clinical.svg
+           sticker-obsidian.svg
+proof/     rendered proofs and pen mockups
+dossier.html                    the concept review page
+```
+
+Every mark is pure single-colour geometry on a 256 grid, filled `#000000`
+only — recolouring is a find/replace, and there is no font dependency
+anywhere in the artwork.
+
+## Regenerating for a different pen
+
+```bash
+node brand/sticker.mjs config.json out.svg
+```
+
+`config.json` takes the measured pen geometry. The generator refuses to emit a
+label that breaks a production rule (aperture clearance, R2 corner minimum, 3 mm
+webs, 5 mm seam clearance, the ~20 mm readable arc) rather than letting the
+error reach a printer.
+
+```bash
+node brand/wordmark.mjs "ALPHAVERA" out.svg 13     # outlined wordmark
+node brand/render.mjs in.svg out.png 900 0 "#fff"  # proof any SVG
+node brand/strip.mjs  in.svg out.svg               # drop #guides + #dieline
+node brand/mockup.mjs label.png out.png '{"dia":16.5,"circ":51.84,...}'
+```

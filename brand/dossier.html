@@ -1,0 +1,637 @@
+<title>Alpha Pen Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
+<style>
+:root{
+  --ground:#EFF1F3; --surface:#FFFFFF; --sunk:#E4E7EA;
+  --ink:#14181D; --ink-2:#3D454E; --muted:#5E6771; --faint:#8A929B;
+  --rule:#D6DADF; --rule-2:#C2C8CF;
+  --gold:#8A6B15; --gold-ink:#6F5610;
+  --die:#B8008F; --seam:#B26A00; --safe:#0A7A47;
+  --pen:#DDE0E4;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1216; --surface:#161A20; --sunk:#0A0D10;
+    --ink:#E9ECEF; --ink-2:#C2C8CF; --muted:#8B939C; --faint:#6A727B;
+    --rule:#252A31; --rule-2:#333A42;
+    --gold:#C8A24A; --gold-ink:#D9B767;
+    --die:#FF57DA; --seam:#FFA53D; --safe:#3DD68C;
+    --pen:#0B0E11;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1216; --surface:#161A20; --sunk:#0A0D10;
+  --ink:#E9ECEF; --ink-2:#C2C8CF; --muted:#8B939C; --faint:#6A727B;
+  --rule:#252A31; --rule-2:#333A42;
+  --gold:#C8A24A; --gold-ink:#D9B767;
+  --die:#FF57DA; --seam:#FFA53D; --safe:#3DD68C;
+  --pen:#0B0E11;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px 96px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;text-wrap:balance;margin:0}
+p{margin:0 0 .85em}
+a{color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---- masthead ---- */
+header.top{padding:52px 0 30px;border-bottom:1px solid var(--rule)}
+.slug{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:26px}
+h1{font-size:clamp(46px,9vw,86px);line-height:.92;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{font-size:clamp(17px,2.1vw,20px);line-height:1.55;color:var(--ink-2);
+  max-width:62ch;margin-top:18px;font-weight:300}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:30px}
+.fact{background:var(--ground);padding:13px 15px}
+.fact b{display:block;font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:-.01em}
+.fact i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+
+/* ---- sections with a callout gutter ---- */
+section{padding-top:58px}
+.head{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:26px}
+.ref{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--die);padding-top:6px}
+.head h2{font-size:clamp(23px,3.2vw,30px);letter-spacing:-.02em}
+.head .sub{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-top:5px}
+.body-col{max-width:66ch}
+
+/* ---- name table ---- */
+.tbl-scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--faint);font-weight:400;background:var(--sunk)}
+tbody th{font-family:var(--disp);font-weight:700;letter-spacing:.01em;white-space:nowrap;font-size:15px}
+.risk{color:var(--muted);font-size:13.5px;line-height:1.5}
+tr.n-kill th .nm{opacity:.5;text-decoration:line-through;text-decoration-thickness:1px}
+.verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:3px 7px;white-space:nowrap;border:1px solid currentColor}
+.v-pick{color:var(--gold-ink)} .v-alt{color:var(--muted)} .v-kill{color:var(--faint);border-style:dashed}
+tr.n-pick{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+
+.callout{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:24px 0 0;
+  max-width:64ch;color:var(--ink-2)}
+.callout b{font-family:var(--disp);color:var(--ink)}
+
+/* ---- marks ---- */
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.mark-card{background:var(--surface);padding:26px 22px 22px;display:flex;flex-direction:column;
+  gap:16px;cursor:pointer;text-align:left;border:none;font:inherit;color:inherit;
+  position:relative;transition:background .14s}
+.mark-card:hover{background:color-mix(in srgb,var(--gold) 6%,var(--surface))}
+.mark-card:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.mark-card[aria-pressed="true"]::before{content:"";position:absolute;inset:0 0 auto 0;
+  height:3px;background:var(--gold)}
+.mark-card[aria-pressed="true"] .sel{opacity:1}
+.sel{opacity:0;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold-ink);transition:opacity .14s}
+.mark-meta{display:flex;flex-direction:column;flex:1}
+.proofs{margin-top:auto}
+.mark-art{display:flex;align-items:center;justify-content:center;height:140px}
+.mark-art svg{width:118px;height:118px;fill:var(--ink)}
+.mark-meta h3{font-size:17px;letter-spacing:-.01em}
+.mark-meta p{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+.proofs{display:flex;gap:22px;align-items:flex-end;padding-top:16px;
+  border-top:1px solid var(--rule)}
+.pf{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pf svg{fill:var(--ink);display:block}
+.pf-24{width:24px;height:24px}
+.pf-mm{width:12mm;height:12mm}
+.pf i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint)}
+
+/* ---- configurator ---- */
+.config{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}
+@media(max-width:820px){.config{grid-template-columns:1fr}}
+.controls{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:22px}
+.ctl h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--faint);font-weight:400;margin-bottom:9px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:7px 13px;
+  border:1px solid var(--rule-2);background:var(--surface);color:var(--muted);cursor:pointer;
+  transition:border-color .14s,color .14s,background .14s}
+.chip:hover{border-color:var(--muted);color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--ground)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flat{border:1px solid var(--rule);padding:26px;display:flex;
+  align-items:center;justify-content:center;min-height:290px;
+  background:var(--sunk) repeating-linear-gradient(45deg,
+    transparent 0 5px, color-mix(in srgb,var(--muted) 16%,transparent) 5px 6px)}
+.flat svg{width:100%;max-width:390px;height:auto;display:block;
+  box-shadow:0 1px 0 var(--rule-2),0 10px 30px rgba(0,0,0,.14)}
+.penbox{background:var(--pen);border:1px solid var(--rule);padding:16px 0;
+  display:flex;justify-content:center}
+#pen{width:250px;height:760px;display:block}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;color:var(--faint);
+  margin-top:9px;line-height:1.55}
+
+/* ---- dieline figure ---- */
+.figure{background:var(--surface);border:1px solid var(--rule);padding:24px;overflow-x:auto}
+.figure svg{width:100%;min-width:420px;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;
+  font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.sw{width:16px;height:0;border-top:2px solid}
+
+/* ---- spec grids ---- */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.cell{background:var(--surface);padding:19px 20px}
+.cell h4{font-size:14.5px;letter-spacing:-.005em;margin-bottom:4px}
+.cell .v{font-family:var(--mono);font-size:13px;color:var(--gold-ink);margin-bottom:7px}
+.cell p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:66ch}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 48px;
+  border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--die)}
+ol.steps b{font-family:var(--disp);font-weight:600}
+ol.steps .why{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.warn{border:1px solid var(--rule);border-left:2px solid var(--seam);background:var(--surface);
+  padding:16px 18px;margin-top:22px;max-width:66ch;font-size:14.5px;color:var(--ink-2)}
+.warn b{font-family:var(--disp)}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:8px 24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="slug"><span>ALPHA / PEPTIDE</span><span>BRAND + PRIMARY PACKAGING</span>
+    <span>WOLF MARK &#183; PEN WRAP LABEL</span><span>CONCEPT REVIEW</span></div>
+  <h1>A wolf, and a label<br>that fits a <em>real pen</em>.</h1>
+  <p class="lede">Three wolf marks and a die-cut wrap label for the back half of an injection pen,
+    with the dose window punched clean through. Everything here is dimensioned from measured
+    pen geometry rather than guesswork &mdash; which is what changed the design twice.</p>
+  <div class="facts">
+    <div class="fact"><b>3</b><i>marks to choose from</i></div>
+    <div class="fact"><b>56.8 &times; 54</b><i>label, mm, &#8709;16.5 pen</i></div>
+    <div class="fact"><b>16 &times; 12</b><i>aperture, mm, R2</i></div>
+    <div class="fact"><b>3.0</b><i>mm clearance per side</i></div>
+    <div class="fact"><b>5</b><i>numbers I need from you</i></div>
+  </div>
+</header>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;01</span>
+    <div><h2>The name</h2><div class="sub">Shortlist &#183; searched for collisions</div></div></div>
+  <div class="body-col">
+    <p>You said &ldquo;Alpha or something.&rdquo; Bare <b>ALPHA</b> is the right idea and a bad asset:
+    Alpha Peptides, Alpha Omega Peptide and Alpha-O Peptides are already selling in your exact
+    category, and a laudatory word in class 5 is weak on its face. Four of the strongest-sounding
+    candidates turned out to be hard kills once searched. Here is the honest board.</p>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Name</th><th>Verdict</th><th>Why it fits</th><th>What it collides with</th></tr></thead>
+    <tbody><tr class="n-kill">
+      <th scope="row"><span class="nm">ALPHA</span></th>
+      <td><span class="verdict v-kill">Keep as nickname</span></td>
+      <td>Best printability in the set — five letters, fattest stroke at 12 mm.</td>
+      <td class="risk">Effectively unownable. Alpha Peptides, Alpha Omega Peptide, Alpha-O Peptides all trade in-category. A bare laudatory word in class 5 is weak on its face.</td>
+    </tr>
+<tr class="n-pick">
+      <th scope="row"><span class="nm">ALPHAVERA</span></th>
+      <td><span class="verdict v-pick">Recommended</span></td>
+      <td>Alpha + <em>verus</em>, true. Aims at the real battleground in research compounds: provenance, not strength.</td>
+      <td class="risk">No pharma holder surfaced. Handles @alphavera already exist on TikTok/Instagram. Needs a formal clearance search before packaging.</td>
+    </tr>
+<tr class="n-alt">
+      <th scope="row"><span class="nm">ALYKOS</span></th>
+      <td><span class="verdict v-alt">Cleanest legally</span></td>
+      <td>Greek <em>lykos</em>, wolf, with the alpha absorbed into the word. Six letters, no descenders, no PH junction.</td>
+      <td class="risk">Nothing commercial surfaced — the most straightforwardly ownable name here. But it never says “alpha” out loud, and the pronunciation splits.</td>
+    </tr>
+<tr class="n-alt">
+      <th scope="row"><span class="nm">ALPHARD</span></th>
+      <td><span class="verdict v-alt">Viable</span></td>
+      <td>Arabic <em>al-fard</em>, “the solitary one” — a real star name containing ALPHA verbatim.</td>
+      <td class="risk">Toyota Alphard owns the search results worldwide. Permanent SEO tax.</td>
+    </tr>
+<tr class="n-kill">
+      <th scope="row"><span class="nm">ALPHA WOLF</span></th>
+      <td><span class="verdict v-kill">Rule out</span></td>
+      <td>Mark and word say the same thing.</td>
+      <td class="risk">Alpha Wolf Nutrition trades on the same transparency pitch. Separately, the “alpha wolf” dominance model was retracted by the researcher who popularised it.</td>
+    </tr>
+<tr class="n-kill">
+      <th scope="row"><span class="nm">ALPHATIDE</span></th>
+      <td><span class="verdict v-kill">Rule out</span></td>
+      <td><em>-tide</em> is the actual USAN suffix for peptide drugs. Conceptually the sharpest fit.</td>
+      <td class="risk">Alphatide Labs is an active research-peptide seller — same product, same customer, same claims. Hard kill.</td>
+    </tr>
+<tr class="n-kill">
+      <th scope="row"><span class="nm">ALPHERON</span></th>
+      <td><span class="verdict v-kill">Rule out</span></td>
+      <td>Reads as a biologic, not a supplement.</td>
+      <td class="risk">ALFERON N is a marketed interferon injection. Sounding like an existing injectable is exactly what class-5 examination exists to prevent.</td>
+    </tr></tbody>
+  </table></div>
+  <div class="callout"><b>My pick: ALPHAVERA.</b> It keeps ALPHA whole and legible, adds
+    <em>verus</em> &mdash; true &mdash; which points at the thing that actually decides a research-peptide
+    purchase: provenance, COAs, batch purity. Customers will shorten it to &ldquo;Alpha&rdquo; on
+    their own, which gets you the word you wanted without trying to register it.
+    One flag worth your judgement: it is on-family with C&eacute;llvera, the other brand in this
+    repo &mdash; a sister-brand read if that is yours, a confusion risk if it is not.
+    <b>Do not commit to packaging before a formal clearance search.</b></div>
+</section>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;02</span>
+    <div><h2>The mark</h2><div class="sub">Click one to try it on the pen &#183; shown at 24 px and 12 mm</div></div></div>
+  <div class="body-col"><p>All three are pure single-colour geometry &mdash; no gradients, no strokes to
+    outline, no fonts &mdash; so each one foils, embosses, and cuts in vinyl as-is. Wolf-ness lives in
+    the ear rake, the long blunt muzzle and the ruff; that is what separates these from the fox and
+    husky the first drafts kept producing.</p></div>
+  <div class="marks"><button type="button" class="mark-card" aria-pressed="false" data-mark="alpha">
+      <div class="mark-art"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg></div>
+      <div class="mark-meta">
+        <span class="sel">Selected</span>
+        <h3>Alpha</h3>
+        <p>The wolf whose brow and muzzle form a capital A. One idea, executed exactly — and the A survives at 16 px.</p>
+        <div class="proofs">
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-24" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg><i>24 px</i></span>
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-mm" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg><i>12 mm &#8776; actual</i></span>
+        </div>
+      </div>
+    </button>
+<button type="button" class="mark-card" aria-pressed="false" data-mark="apex">
+      <div class="mark-art"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg></div>
+      <div class="mark-meta">
+        <span class="sel">Selected</span>
+        <h3>Apex</h3>
+        <p>Solid front-facing head. No cleverness, no explanation. The one that reads fastest across a room.</p>
+        <div class="proofs">
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-24" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg><i>24 px</i></span>
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-mm" aria-hidden="true"><path fill="#000000" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/></svg><i>12 mm &#8776; actual</i></span>
+        </div>
+      </div>
+    </button>
+<button type="button" class="mark-card" aria-pressed="false" data-mark="clinical">
+      <div class="mark-art"><svg viewBox="0 0 256 256" aria-hidden="true"><g fill="none" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+<path d="M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z"/>
+<path d="M78 142 L106 150"/>
+<path d="M178 142 L150 150"/>
+</g></svg></div>
+      <div class="mark-meta">
+        <span class="sel">Selected</span>
+        <h3>Clinical</h3>
+        <p>Single-weight monoline. Reads as a medical-device pictogram rather than an animal badge.</p>
+        <div class="proofs">
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-24" aria-hidden="true"><g fill="none" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+<path d="M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z"/>
+<path d="M78 142 L106 150"/>
+<path d="M178 142 L150 150"/>
+</g></svg><i>24 px</i></span>
+          <span class="pf"><svg viewBox="0 0 256 256" class="pf-mm" aria-hidden="true"><g fill="none" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+<path d="M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z"/>
+<path d="M78 142 L106 150"/>
+<path d="M178 142 L150 150"/>
+</g></svg><i>12 mm &#8776; actual</i></span>
+        </div>
+      </div>
+    </button></div>
+</section>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;03</span>
+    <div><h2>On the pen</h2><div class="sub">Live &#183; every combination is a real print file</div></div></div>
+  <div class="body-col"><p>Change the mark or the colourway and both the flat label and the pen
+    update. The pen render wraps the actual artwork around a &#8709;16.5&nbsp;mm barrel and draws the dose
+    window <em>underneath</em>, so what you see through the aperture is the number showing through a
+    real hole &mdash; not a picture of one.</p></div>
+  <div class="controls">
+    <div class="ctl"><h4>Mark</h4><div class="chips" id="mk">
+      <button class="chip" data-v="alpha" aria-pressed="true">Alpha</button>
+      <button class="chip" data-v="apex" aria-pressed="false">Apex</button>
+      <button class="chip" data-v="clinical" aria-pressed="false">Clinical</button></div></div>
+    <div class="ctl"><h4>Colourway</h4><div class="chips" id="cw">
+      <button class="chip" data-v="noir" aria-pressed="true">Noir &#183; gold</button>
+      <button class="chip" data-v="clinical" aria-pressed="false">Clinical &#183; bone</button>
+      <button class="chip" data-v="obsidian" aria-pressed="false">Obsidian</button></div></div>
+  </div>
+  <div class="config">
+    <div>
+      <div class="flat" id="flat"></div>
+      <p class="cap">Flat, at the developed size. The hatch shows through the aperture because it is a real hole in the artwork &mdash;
+        cut, not printed. Artwork bleeds 1&nbsp;mm inward past that cut so a registration error never shows a white sliver.</p>
+    </div>
+    <div>
+      <div class="penbox"><canvas id="pen" width="500" height="1520"
+        aria-label="Injection pen with the wrap label applied, dose window reading 2.5"></canvas></div>
+      <p class="cap">Label sits clear of the rotating dose knob above and the cartridge step below.
+        Seam 180&deg; opposite the window.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;04</span>
+    <div><h2>The die line</h2><div class="sub">What the converter receives</div></div></div>
+  <div class="body-col"><p>Three separable layers: <span class="mono">#artwork</span>,
+    <span class="mono">#dieline</span>, <span class="mono">#guides</span>. The die line is 100&#37; magenta,
+    to be set as a spot colour named <span class="mono">CutContour</span>, stroke only, overprint on.
+    Delete the guides layer before print.</p></div>
+  <div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="62.84mm" height="77mm"
+     viewBox="-3 -3 62.84 77">
+  <title>ALPHA — pen wrap label, Ø16.5mm, noir</title>
+  <defs>
+    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration
+         error never shows a white sliver along one edge of the window. -->
+    <mask id="aperture">
+      <rect x="-3" y="-3" width="62.84" height="60" fill="#fff"/>
+      <rect x="18.918" y="7" width="14" height="10" rx="2" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g id="artwork" mask="url(#aperture)">
+    <rect x="-3" y="-3" width="62.84" height="60" fill="#0B0B0C"/>
+    <g transform="translate(22.918 22) scale(0.023)">
+
+<path fill="#C8A24A" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/>
+
+    </g>
+    <g transform="translate(18.988 29.3) scale(0.036)">
+
+  <g fill="#C8A24A">
+    <path transform="translate(0 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
+    <path transform="translate(0 0)" d="M21 71 H55 V84 H21 Z"/>
+    <path transform="translate(83 0)" d="M0 0 H15 V85 H58 V100 H0 Z"/>
+    <path transform="translate(154 0)" d="M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z" fill-rule="evenodd"/>
+    <path transform="translate(234 0)" d="M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z"/>
+    <path transform="translate(309 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
+    <path transform="translate(309 0)" d="M21 71 H55 V84 H21 Z"/>
+  </g>
+
+    </g>
+    <rect x="16.918" y="5" width="18" height="14"
+      rx="3" fill="none" stroke="#C8A24A" stroke-width="0.3"/>
+    <text x="7" y="35.9" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
+      font-size="2.3" letter-spacing="0.4">COMPOUND</text>
+    <rect x="35.53" y="35.2" width="14.31" height="0.18" fill="#33302B"/>
+    <text x="7" y="41.2" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
+      font-size="2.3" letter-spacing="0.4">RECONSTITUTED</text>
+    <rect x="35.53" y="40.5" width="14.31" height="0.18" fill="#33302B"/>
+    <rect x="7" y="44.6" width="42.84" height="0.18" fill="#33302B"/>
+    <text x="7" y="47.6" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="1.85" letter-spacing="0.26">STORE 2–8 °C · DO NOT FREEZE</text>
+    <text x="7" y="50.8" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="2.25" letter-spacing="0.26">FOR RESEARCH USE ONLY</text>
+  </g>
+
+  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->
+  <g id="dieline" fill="none" stroke="#FF00FF" stroke-width="0.25">
+    <rect x="0" y="0" width="56.84" height="54" rx="2"/>
+    <rect x="17.918" y="6" width="16" height="12" rx="2"/>
+  </g>
+
+  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->
+  <g id="guides">
+    <rect x="-3" y="-3" width="62.84" height="60" fill="none" stroke="#00A3FF" stroke-width="0.12" stroke-dasharray="1.4 0.9"/>
+    <rect x="7" y="3" width="42.84" height="48" fill="none" stroke="#00C46A" stroke-width="0.12" stroke-dasharray="1.4 0.9"/>
+    <rect x="0" y="0" width="6" height="54" fill="#00C46A" opacity="0.12"/>
+    <text x="0.6" y="52.5" fill="#00C46A" font-family="Helvetica, Arial, sans-serif" font-size="1.6">LAMINATE-FREE 6mm</text>
+    <line x1="51.836" y1="-3" x2="51.836" y2="57" stroke="#FF9F0A" stroke-width="0.12" stroke-dasharray="2.2 1.1"/>
+    <rect x="51.836" y="0" width="5" height="54" fill="#FF9F0A" opacity="0.12"/>
+    <line x1="25.918" y1="-3" x2="25.918" y2="57" stroke="#00A3FF" stroke-width="0.12" stroke-dasharray="3.2 1.3"/>
+    <rect x="15.918" y="0" width="20" height="54" fill="#00A3FF" opacity="0.06"/>
+    <line x1="25.918" y1="-2.2" x2="25.918" y2="0" stroke="#FF00FF" stroke-width="0.25"/>
+    <line x1="25.918" y1="56.2" x2="25.918" y2="54" stroke="#FF00FF" stroke-width="0.25"/>
+    <text x="27.118" y="-3.2" fill="#00A3FF" font-family="Helvetica, Arial, sans-serif" font-size="1.8">FRONT FACE — ALIGN TICK TO DOSE WINDOW · readable band ≈ 20mm</text>
+    <text x="52.636" y="58.2" fill="#FF9F0A" font-family="Helvetica, Arial, sans-serif" font-size="1.8">SEAM · OVERLAP 5mm</text>
+    <text x="-3" y="62" fill="#7C8288" font-family="Helvetica, Arial, sans-serif" font-size="1.9">Ø16.5mm measured OD · wrap 51.8mm · label 56.84 × 54mm · datum = bottom-left</text>
+    <text x="-3" y="65.4" fill="#7C8288" font-family="Helvetica, Arial, sans-serif" font-size="1.9">window 10×6mm → aperture 16×12mm R2 (3mm/side) at x17.918 y6</text>
+    <text x="-3" y="68.8" fill="#7C8288" font-family="Helvetica, Arial, sans-serif" font-size="1.9">bleed 3mm · end-clear 7mm · CutContour = 100M spot, overprint · DELETE #guides BEFORE PRINT</text>
+  </g>
+</svg>
+</div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--die)"></i>CutContour &mdash; outer + aperture</span>
+    <span><i class="sw" style="border-color:#00A3FF"></i>Bleed 3&nbsp;mm &#183; front-face datum</span>
+    <span><i class="sw" style="border-color:var(--safe)"></i>Safe area &#183; laminate-free lane</span>
+    <span><i class="sw" style="border-color:var(--seam)"></i>Seam &#183; 5&nbsp;mm overlap</span>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="cell"><h4>Aperture clearance</h4><div class="v">3.0 mm per side</div>
+      <p>Registration, film movement, application placement and pen moulding tolerance stack to
+      &plusmn;1.00&nbsp;mm laser-and-jig, &plusmn;2.35&nbsp;mm hand-applied. Opening the aperture deliberately and
+      printing a keyline 1&nbsp;mm outside the cut means a misregistration lands inside a frame the eye
+      reads as a design element. 1.0&nbsp;mm/side is the absolute floor under any process.</p></div>
+    <div class="cell"><h4>Corner radius</h4><div class="v">R2.0 mm minimum &#183; never square</div>
+      <p>A square internal corner is a crack tip in a face under permanent bending tension, it is
+      where an etched die leaves uncut nicks that tear on the weeder, and it is the first place a
+      thumbnail or an alcohol swab lifts.</p></div>
+    <div class="cell"><h4>Webs</h4><div class="v">&#8805;3 mm to edge &#183; &#8805;5 mm to seam</div>
+      <p>Under 3&nbsp;mm the web tears during matrix stripping &mdash; the single most-cited internal-cutout
+      failure &mdash; and on the pen it is the highest-stress, least-bonded strip on the part.</p></div>
+    <div class="cell"><h4>Readable band</h4><div class="v">20 mm</div>
+      <p>Only ~120&ndash;140&deg; of a barrel is legible head-on. The lockup is stacked, not horizontal,
+      for exactly this reason: a 26&nbsp;mm horizontal lockup wrapped straight off the readable face.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;05</span>
+    <div><h2>Production</h2><div class="sub">Short run &#183; 100&ndash;2000 pieces</div></div></div>
+  <div class="grid2">
+    <div class="cell"><h4>Face stock</h4><div class="v">50&ndash;60 &micro;m MDO-PE, or 36 &micro;m white PET</div>
+      <p>Bending stiffness goes as thickness <em>cubed</em>. Refuse 50&nbsp;&micro;m BOPP &mdash; it is the
+      default the trade will offer and it flags on a 16&nbsp;mm barrel. Keep face + laminate under
+      75&ndash;85&nbsp;&micro;m total.</p></div>
+    <div class="cell"><h4>Adhesive</h4><div class="v">Permanent solvent acrylic, small-diameter PE/PP grade</div>
+      <p>Not rubber hot-melt: IPA dissolves it, skin oils plasticise it, and it cold-flows out of
+      every die-cut edge &mdash; including the whole aperture perimeter, in the middle of the label.</p></div>
+    <div class="cell"><h4>Laminate</h4><div class="v">23 &micro;m clear PP, gloss, flood</div>
+      <p>Gloss beats matte decisively against alcohol scuff: matte is mechanically softer and a
+      thumbnail leaves a permanent burnish streak. Varnish alone will not survive daily handling
+      plus repeated 70&#37; IPA swabs.</p></div>
+    <div class="cell"><h4>Cutting</h4><div class="v">Camera-registered laser, kiss-cut</div>
+      <p>Zero tooling, &plusmn;0.1&ndash;0.2&nbsp;mm registration, aperture and outline in one pass, and the beam
+      heat-seals the cut edge against IPA wicking. It also lets you trial three aperture sizes on one
+      setup &mdash; which you will want, before committing.</p></div>
+  </div>
+  <div class="warn"><b>Two things must be named line items on the RFQ, or they will not happen.</b>
+    <br>&nbsp;<br><b>1. Hand-weeding of internal aperture waste.</b> A hole inside a label makes a second
+    matrix island that is not connected to the outer ladder, so it does not strip. You find out when
+    2,000 labels arrive with rectangles still in the windows.
+    <br>&nbsp;<br><b>2. A 6&nbsp;mm laminate-free lane along the leading edge.</b> The tail cannot bond to a
+    laminated leading edge. Flood-laminate the whole label and every tail lifts.</div>
+</section>
+
+<section>
+  <div class="head"><span class="ref">A&#8209;06</span>
+    <div><h2>What I need from you</h2><div class="sub">Five numbers &#183; then these become final files</div></div></div>
+  <div class="body-col"><p>The label above is built for a &#8709;16.5&nbsp;mm reusable research pen, which is
+    the most common shape &mdash; but rear-body diameters across this category run 15.0 to 19.4&nbsp;mm, and
+    a 5&nbsp;mm width error is a visible 10&#37; miss. Send me these and I will regenerate every file.</p></div>
+  <ol class="steps">
+    <li><b>Barrel OD over the rear body</b>, in mm.
+      <span class="why">Wrap a paper strip around ten real pens from at least two mould cavities, mark the
+      overlap, and use the <em>largest</em> circumference. Moulded barrels are often slightly oval and
+      carry &plusmn;0.5&ndash;0.9&nbsp;mm on circumference.</span></li>
+    <li><b>Dose window clear opening</b>, width &times; height.
+      <span class="why">Typically 8&ndash;11 &times; 5&ndash;7&nbsp;mm. This drives the aperture directly.</span></li>
+    <li><b>Dose-knob seam to window centre.</b>
+      <span class="why">Measure from the seam, never from the end of the pen &mdash; on most pens the knob
+      screws out as you dial, up to 0.82&nbsp;mm per unit, so the end moves ~30&nbsp;mm at a full dose.</span></li>
+    <li><b>Dose-knob seam to the cap seat line.</b>
+      <span class="why">This sets the maximum label height, and it is usually the binding constraint.
+      If the cap seats on the label, the pen stops re-capping.</span></li>
+    <li><b>Is the rear body a true cylinder, or stepped?</b>
+      <span class="why">A flat label cannot cross a step. Most pens step 1.2&ndash;3.0&nbsp;mm at the
+      cartridge-holder junction; only some are constant-diameter.</span></li>
+  </ol>
+  <div class="warn"><b>On what these files deliberately do not say.</b> There is no NDC, no Rx-only
+    legend, no approval number and no manufacturer identifier anywhere in the artwork &mdash; those are
+    left as blank fields for whoever is legally responsible for the product. The foot carries storage
+    conditions and a research-use statement only.</div>
+</section>
+
+<footer><span>ALPHA &#183; CONCEPT REVIEW</span><span>Marks, wordmark and die line: editable vector</span>
+  <span>Full spec: brand/SPEC.md</span></footer>
+</div>
+
+<script>
+const D = {"marks": {"alpha": "<path fill=\"#000000\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>", "apex": "<path fill=\"#000000\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>", "clinical": "<g fill=\"none\" stroke=\"#000000\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z\"/>\n<path d=\"M78 142 L106 150\"/>\n<path d=\"M178 142 L150 150\"/>\n</g>"}, "combos": {"alpha-noir": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, noir</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#C8A24A\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#C8A24A\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#C8A24A\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "alpha-clinical": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, clinical</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#F1EFEA\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#0B0B0C\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#0B0B0C\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"-3\" y=\"2.4\" width=\"62.84\" height=\"19.2\" fill=\"#0B0B0C\"/>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#0B0B0C\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "alpha-obsidian": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, obsidian</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(13.498 21) scale(0.097)\">\n\n<path fill=\"#191A1D\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#EDE9E1\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#EDE9E1\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#EDE9E1\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "apex-noir": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, noir</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#C8A24A\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#C8A24A\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#C8A24A\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "apex-clinical": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, clinical</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#F1EFEA\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#0B0B0C\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#0B0B0C\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"-3\" y=\"2.4\" width=\"62.84\" height=\"19.2\" fill=\"#0B0B0C\"/>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#0B0B0C\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "apex-obsidian": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, obsidian</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(13.498 21) scale(0.097)\">\n\n<path fill=\"#191A1D\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<path fill=\"#EDE9E1\" fill-rule=\"evenodd\" d=\"M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z\"/>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#EDE9E1\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#EDE9E1\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "clinical-noir": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, noir</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<g fill=\"none\" stroke=\"#C8A24A\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z\"/>\n<path d=\"M78 142 L106 150\"/>\n<path d=\"M178 142 L150 150\"/>\n</g>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#C8A24A\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#C8A24A\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#33302B\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#33302B\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#8A8378\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "clinical-clinical": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, clinical</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#F1EFEA\"/>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<g fill=\"none\" stroke=\"#0B0B0C\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z\"/>\n<path d=\"M78 142 L106 150\"/>\n<path d=\"M178 142 L150 150\"/>\n</g>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#0B0B0C\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"-3\" y=\"2.4\" width=\"62.84\" height=\"19.2\" fill=\"#0B0B0C\"/>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#0B0B0C\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#BFBCB5\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#5E646B\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n", "clinical-obsidian": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56.84mm\" height=\"54mm\"\n     viewBox=\"0 0 56.84 54\">\n  <title>ALPHA — pen wrap label, Ø16.5mm, obsidian</title>\n  <defs>\n    <!-- Artwork bleeds 1mm INWARD past the aperture cut, so a registration\n         error never shows a white sliver along one edge of the window. -->\n    <mask id=\"aperture\">\n      <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#fff\"/>\n      <rect x=\"18.918\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#000\"/>\n    </mask>\n  </defs>\n\n  <clipPath id=\"cut\"><rect x=\"0\" y=\"0\" width=\"56.84\" height=\"54\" rx=\"2\"/></clipPath>\n  <g clip-path=\"url(#cut)\"><g id=\"artwork\" mask=\"url(#aperture)\">\n    <rect x=\"-3\" y=\"-3\" width=\"62.84\" height=\"60\" fill=\"#0B0B0C\"/>\n    <g transform=\"translate(13.498 21) scale(0.097)\">\n\n<g fill=\"none\" stroke=\"#191A1D\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z\"/>\n<path d=\"M78 142 L106 150\"/>\n<path d=\"M178 142 L150 150\"/>\n</g>\n\n    </g>\n    <g transform=\"translate(22.918 22) scale(0.023)\">\n\n<g fill=\"none\" stroke=\"#EDE9E1\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z\"/>\n<path d=\"M78 142 L106 150\"/>\n<path d=\"M178 142 L150 150\"/>\n</g>\n\n    </g>\n    <g transform=\"translate(18.988 29.3) scale(0.036)\">\n\n  <g fill=\"#EDE9E1\">\n    <path transform=\"translate(0 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(0 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n    <path transform=\"translate(83 0)\" d=\"M0 0 H15 V85 H58 V100 H0 Z\"/>\n    <path transform=\"translate(154 0)\" d=\"M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(234 0)\" d=\"M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z\"/>\n    <path transform=\"translate(309 0)\" d=\"M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z\" fill-rule=\"evenodd\"/>\n    <path transform=\"translate(309 0)\" d=\"M21 71 H55 V84 H21 Z\"/>\n  </g>\n\n    </g>\n    <rect x=\"16.918\" y=\"5\" width=\"18\" height=\"14\"\n      rx=\"3\" fill=\"none\" stroke=\"#EDE9E1\" stroke-width=\"0.3\"/>\n    <text x=\"7\" y=\"35.9\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">COMPOUND</text>\n    <rect x=\"35.53\" y=\"35.2\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"41.2\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\"\n      font-size=\"2.3\" letter-spacing=\"0.4\">RECONSTITUTED</text>\n    <rect x=\"35.53\" y=\"40.5\" width=\"14.31\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <rect x=\"7\" y=\"44.6\" width=\"42.84\" height=\"0.18\" fill=\"#2A2A2E\"/>\n    <text x=\"7\" y=\"47.6\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"1.85\" letter-spacing=\"0.26\">STORE 2–8 °C · DO NOT FREEZE</text>\n    <text x=\"7\" y=\"50.8\" fill=\"#78736C\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"2.25\" letter-spacing=\"0.26\">FOR RESEARCH USE ONLY</text>\n  </g>\n\n  <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->\n  \n\n  <!-- PROOFING ONLY — delete this whole group before sending to a printer -->\n  \n</g>\n</svg>\n"}};
+const state = {mark:'alpha', cw:'noir'};
+const flat = document.getElementById('flat');
+const pen  = document.getElementById('pen');
+
+function bind(id, key){
+  document.getElementById(id).addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state[key] = b.dataset.v;
+    [...e.currentTarget.children].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    if (key === 'mark') syncMark();
+    render();
+  });
+}
+bind('mk','mark'); bind('cw','cw');
+
+const cards = [...document.querySelectorAll('.mark-card')];
+cards.forEach(card => card.addEventListener('click', () => {
+  state.mark = card.dataset.mark; syncMark(); render();
+  document.getElementById('mk').scrollIntoView({behavior:'smooth', block:'center'});
+}));
+function syncMark(){
+  cards.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.mark === state.mark)));
+  [...document.getElementById('mk').children]
+    .forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.mark)));
+}
+
+/* ---------- pen geometry, mm from the rear (dose-knob) end ---------- */
+const PEN = {total:165, button:6, knob:18, body:74, collar:5, cart:47, tip:15,
+              winFromRear:41, winW:10, winH:6};
+const LAB = {dia:16.5, circ:51.84, w:56.84, h:54, top:29};
+
+function drawPen(labelImg){
+  const g = pen.getContext('2d');
+  const S = pen.height / (PEN.total + 12);      // px per mm
+  const cx = pen.width/2, R = (LAB.dia/2)*S, PT = 6*S;
+  const mm = v => v*S;
+  g.clearRect(0,0,pen.width,pen.height);
+
+  const grad = (r, stops) => {
+    const gr = g.createLinearGradient(cx-r,0,cx+r,0);
+    stops.forEach(([p,c]) => gr.addColorStop(p,c)); return gr;
+  };
+  const PLASTIC=[[0,'#2b2e34'],[.14,'#5b6068'],[.34,'#b8bdc6'],[.5,'#e6e9ed'],[.66,'#b3b8c1'],[.87,'#53575e'],[1,'#232629']];
+  const DARK   =[[0,'#131418'],[.14,'#25272d'],[.36,'#494d56'],[.5,'#5c616b'],[.66,'#42464e'],[.87,'#1d1f24'],[1,'#0d0e11']];
+  const STEEL  =[[0,'#3c4048'],[.16,'#7c828c'],[.36,'#d1d6dd'],[.5,'#eff2f5'],[.66,'#c7ccd3'],[.87,'#6a6f78'],[1,'#32353b']];
+
+  let y = PT; const sec = [];
+  const push=(len,r,st,round)=>{sec.push({y0:y,h:mm(len),r,st,round}); y+=mm(len);};
+  push(PEN.button, R*.72, STEEL, true); push(PEN.knob, R*.94, DARK);
+  push(PEN.body, R, PLASTIC); push(PEN.collar, R*1.02, STEEL);
+  push(PEN.cart, R*.97, PLASTIC); push(PEN.tip, R*.55, STEEL);
+  for (const s of sec) {
+    g.fillStyle = grad(s.r, s.st); g.beginPath();
+    if (s.round) { g.moveTo(cx-s.r, s.y0+s.r*.5); g.quadraticCurveTo(cx-s.r,s.y0,cx,s.y0);
+      g.quadraticCurveTo(cx+s.r,s.y0,cx+s.r,s.y0+s.r*.5); }
+    else { g.moveTo(cx-s.r,s.y0); g.lineTo(cx+s.r,s.y0); }
+    g.lineTo(cx+s.r,s.y0+s.h); g.lineTo(cx-s.r,s.y0+s.h); g.closePath(); g.fill();
+  }
+  const t = sec[5];
+  g.fillStyle='#8e949c'; g.beginPath(); g.moveTo(cx-t.r,t.y0+t.h-mm(6));
+  g.quadraticCurveTo(cx-t.r,t.y0+t.h,cx,t.y0+t.h);
+  g.quadraticCurveTo(cx+t.r,t.y0+t.h,cx+t.r,t.y0+t.h-mm(6)); g.closePath(); g.fill();
+  const c4 = sec[4];
+  g.save(); g.globalAlpha=.3; g.fillStyle='#dee5eb';
+  g.fillRect(cx-c4.r*.62, c4.y0+mm(6), c4.r*1.24, c4.h-mm(12)); g.restore();
+  const k = sec[1];
+  g.save(); g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=Math.max(1,S*.16);
+  for (let i=0;i<9;i++) { const yy=k.y0+mm(2)+i*mm(1.8);
+    g.beginPath(); g.moveTo(cx-k.r*.92,yy); g.lineTo(cx+k.r*.92,yy); g.stroke(); }
+  g.restore();
+
+  // dose window, drawn BEFORE the label so it shows through the die-cut aperture
+  const wy = PT + mm(PEN.winFromRear) - mm(PEN.winH/2), ww = mm(PEN.winW), wh = mm(PEN.winH);
+  g.fillStyle='#0c0d10';
+  g.beginPath();
+  if (g.roundRect) { g.roundRect(cx-ww/2, wy, ww, wh, mm(1.2)); } else { g.rect(cx-ww/2,wy,ww,wh); }
+  g.fill();
+  g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=1; g.stroke();
+  g.fillStyle='#f2f4f7'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='700 ' + Math.round(wh*.74) + 'px ui-monospace, Menlo, monospace';
+  g.fillText('2.5', cx, wy+wh*.53);
+
+  if (!labelImg) return;
+  // wrap: only the circumference turns 360 degrees; the rest is overlap
+  const sw = Math.round(LAB.w*S*2), sh = Math.round(LAB.h*S*2);
+  const off = document.createElement('canvas'); off.width=sw; off.height=sh;
+  const oc = off.getContext('2d'); oc.drawImage(labelImg,0,0,sw,sh);
+  let src; try { src = oc.getImageData(0,0,sw,sh); } catch (err) {
+    g.drawImage(labelImg, cx-R, PT+mm(LAB.top), 2*R, mm(LAB.h)); return; }
+  const dw = Math.max(2, Math.round(2*R)), dh = Math.round(LAB.h*S);
+  const tmp = document.createElement('canvas'); tmp.width=dw; tmp.height=dh;
+  const tc = tmp.getContext('2d'); const dst = tc.createImageData(dw,dh);
+  const cpx = (LAB.circ/LAB.w)*sw, half = (LAB.circ/2/LAB.w)*sw;
+  for (let px=0; px<dw; px++) {
+    const x = px - R + .5, tt = Math.max(-1, Math.min(1, x/R)), th = Math.asin(tt);
+    let u = half + (th/(2*Math.PI))*cpx; u = ((u % cpx) + cpx) % cpx;
+    const su = Math.min(sw-1, Math.floor(u));
+    const shade = Math.pow(Math.cos(th), .5);
+    const spec = Math.pow(Math.max(0, Math.cos(th+.4)), 26)*.5;
+    for (let py=0; py<dh; py++) {
+      const sy = Math.min(sh-1, Math.floor(py*sh/dh));
+      const si = (sy*sw+su)*4, di = (py*dw+px)*4;
+      dst.data[di]   = Math.min(255, src.data[si]  *shade + spec*255);
+      dst.data[di+1] = Math.min(255, src.data[si+1]*shade + spec*255);
+      dst.data[di+2] = Math.min(255, src.data[si+2]*shade + spec*255);
+      dst.data[di+3] = src.data[si+3];
+    }
+  }
+  tc.putImageData(dst,0,0);
+  const ly = PT + mm(LAB.top);
+  g.drawImage(tmp, cx-R, ly);
+  const eg = g.createLinearGradient(cx-R,0,cx+R,0);
+  eg.addColorStop(0,'rgba(0,0,0,.30)'); eg.addColorStop(.12,'rgba(0,0,0,0)');
+  eg.addColorStop(.88,'rgba(0,0,0,0)'); eg.addColorStop(1,'rgba(0,0,0,.34)');
+  g.fillStyle=eg; g.fillRect(cx-R, ly, 2*R, dh);
+  g.strokeStyle='rgba(0,0,0,.26)'; g.lineWidth=1;
+  g.beginPath(); g.moveTo(cx-R,ly+.5); g.lineTo(cx+R,ly+.5);
+  g.moveTo(cx-R,ly+dh-.5); g.lineTo(cx+R,ly+dh-.5); g.stroke();
+}
+
+function render(){
+  const svg = D.combos[state.mark + '-' + state.cw];
+  flat.innerHTML = svg;
+  const img = new Image();
+  img.onload = () => drawPen(img);
+  img.onerror = () => drawPen(null);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+syncMark();
+render();
+</script>

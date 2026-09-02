@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 100">
+  <g fill="#000000">
+    <path transform="translate(0 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
+    <path transform="translate(0 0)" d="M21 71 H55 V84 H21 Z"/>
+    <path transform="translate(80 0)" d="M0 0 H15 V85 H58 V100 H0 Z"/>
+    <path transform="translate(141 0)" d="M0 0 H17 L35 41 L53 0 H70 L43 56 V100 H27 V56 Z"/>
+    <path transform="translate(216 0)" d="M0 0 H15 V42 L50 0 H69 L38 46 L70 100 H51 L27 58 L15 72 V100 H0 Z"/>
+    <path transform="translate(294 0)" d="M32 0 C50 0 64 20 64 50 C64 80 50 100 32 100 C14 100 0 80 0 50 C0 20 14 0 32 0 Z M32 14 C21 14 14 29 14 50 C14 71 21 86 32 86 C43 86 50 71 50 50 C50 29 43 14 32 14 Z" fill-rule="evenodd"/>
+    <path transform="translate(368 0)" d="M63 27 H48 C47 18 41 13 32 13 C23 13 17 18 17 26 C17 33 22 37 34 39 L44 41 C59 44 67 53 67 69 C67 88 53 101 33 101 C14 101 1 90 0 72 H15 C16 82 23 88 33 88 C44 88 52 82 52 72 C52 64 47 59 34 57 L24 55 C10 52 2 43 2 27 C2 10 15 -1 32 -1 C50 -1 62 11 63 27 Z"/>
+  </g>
+</svg>
