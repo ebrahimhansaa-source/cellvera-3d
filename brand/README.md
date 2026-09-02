@@ -7,6 +7,13 @@ measurements needed to make these files final.
 marks/     mark-alpha.svg       wolf whose brow + muzzle form a capital A
            mark-apex.svg        solid front-facing wolf head
            mark-clinical.svg    single-weight monoline wolf
+           mark-alpha-bold.svg  the A taken to its maximum
+           mark-rounded.svg     domed skull, curved ruff
+           mark-sigil.svg       brow band + muzzle, two shapes
+           mark-monogram.svg    the letter A grows the ears
+           mark-hex.svg         wolf knocked out of a hexagon
+           mark-roundel.svg     apothecary seal
+           mark-helix.svg       head drawn as a peptide chain
            wordmark-*.svg       outlined geometric wordmarks (no font needed)
 pen/       sticker-noir.svg     print files: #artwork / #dieline / #guides
            sticker-clinical.svg
