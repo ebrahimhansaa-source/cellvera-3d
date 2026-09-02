@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 100">
+  <g fill="#000000">
+    <path transform="translate(0 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
+    <path transform="translate(0 0)" d="M21 71 H55 V84 H21 Z"/>
+    <path transform="translate(80 0)" d="M0 0 H15 V85 H58 V100 H0 Z"/>
+    <path transform="translate(148 0)" d="M0 0 H44 C58 0 66 10 66 27 C66 44 58 54 44 54 H15 V100 H0 Z M15 14 H44 C51 14 52 20 52 27 C52 34 51 40 44 40 H15 Z" fill-rule="evenodd"/>
+    <path transform="translate(225 0)" d="M0 0 H15 V43 H51 V0 H66 V100 H51 V57 H15 V100 H0 Z"/>
+    <path transform="translate(297 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
+    <path transform="translate(297 0)" d="M21 71 H55 V84 H21 Z"/>
+    <path transform="translate(374 0)" d="M0 0 H15 L26 70 L34 24 H48 L56 70 L67 0 H82 L64 100 H48 L41 58 L34 100 H18 Z"/>
+    <path transform="translate(464 0)" d="M32 0 C50 0 64 20 64 50 C64 80 50 100 32 100 C14 100 0 80 0 50 C0 20 14 0 32 0 Z M32 14 C21 14 14 29 14 50 C14 71 21 86 32 86 C43 86 50 71 50 50 C50 29 43 14 32 14 Z" fill-rule="evenodd"/>
+    <path transform="translate(536 0)" d="M0 0 H15 V85 H58 V100 H0 Z"/>
+    <path transform="translate(602 0)" d="M0 0 H58 V14 H15 V43 H51 V57 H15 V100 H0 Z"/>
+  </g>
+</svg>
