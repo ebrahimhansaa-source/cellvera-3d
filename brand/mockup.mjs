@@ -14,6 +14,7 @@ const labelW = o.labelW ?? 62    // label width mm (the wrap)
 const labelH = o.labelH ?? 70    // label height mm (along pen axis)
 const labelTop = o.labelTopMm ?? 26 // mm from the pen's rear end to label top edge
 const rot = o.rot ?? 0           // rotational offset, fraction of circumference
+const circ = o.circ ?? Math.PI * dia   // the wrap; the rest of the label is overlap
 const dose = o.dose ?? '2.5'
 const bg = o.bg ?? '#0e0f12'
 const scale = o.scale ?? 9       // px per mm
@@ -22,7 +23,7 @@ const b64 = readFileSync(resolve(inPng)).toString('base64')
 // pen anatomy, mm from the REAR (dose-knob) end
 const PEN = {
   total: 165, button: 6, knob: 18, body: 74, collar: 5, cartridge: 47, tip: 15,
-  windowFromRear: 46, windowW: 11, windowH: 8,
+  windowFromRear: 41, windowW: 10, windowH: 6,
 }
 
 const W = Math.round(dia * scale * 3.4)
@@ -32,7 +33,7 @@ const html = `<!doctype html><meta charset="utf-8">
 <body style="margin:0;background:${bg}">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script>
-const S=${scale}, DIA=${dia}, LW=${labelW}, LH=${labelH}, LTOP=${labelTop}, ROT=${rot};
+const S=${scale}, DIA=${dia}, LW=${labelW}, LH=${labelH}, LTOP=${labelTop}, ROT=${rot}, CIRC=${circ};
 const PEN=${JSON.stringify(PEN)}, DOSE=${JSON.stringify(dose)};
 const c=document.getElementById('c'), g=c.getContext('2d');
 const cx=c.width/2, R=(DIA/2)*S, PT=60;
@@ -113,7 +114,9 @@ img.onload=()=>{
   const dst=tmp.getContext('2d').createImageData(dw,dh);
   for(let px=0;px<dw;px++){
     const x=px-R+0.5, tt=Math.max(-1,Math.min(1,x/R)), th=Math.asin(tt);
-    let u=(th/(2*Math.PI))*sw + sw/2 + ROT*sw; u=((u%sw)+sw)%sw;
+    const cpx=(CIRC/LW)*sw;                      // pixels per full turn
+    let u=(CIRC/2/LW)*sw + (th/(2*Math.PI))*cpx + ROT*cpx;
+    u=((u%cpx)+cpx)%cpx;
     const su=Math.min(sw-1,Math.floor(u));
     const shade=Math.pow(Math.cos(th),0.5);
     const spec=Math.pow(Math.max(0,Math.cos(th+0.4)),26)*0.5;
