@@ -12,12 +12,31 @@
 
   <g id="artwork" mask="url(#aperture)">
     <rect x="-3" y="-3" width="62.84" height="60" fill="#0B0B0C"/>
-    <g transform="translate(22.918 22) scale(0.023)">
+    <text x="7" y="36.4" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
+      font-size="2.3" letter-spacing="0.4">COMPOUND</text>
+    <rect x="35.53" y="35.7" width="14.31" height="0.18" fill="#33302B"/>
+    <text x="7" y="41.2" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
+      font-size="2.3" letter-spacing="0.4">RECONSTITUTED</text>
+    <rect x="35.53" y="40.5" width="14.31" height="0.18" fill="#33302B"/>
+    <rect x="7" y="44.6" width="42.84" height="0.18" fill="#33302B"/>
+    <text x="7" y="47.6" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="1.85" letter-spacing="0.26">STORE 2–8 °C · DO NOT FREEZE</text>
+    <text x="7" y="50.8" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="2.25" letter-spacing="0.26">FOR RESEARCH USE ONLY</text>
+  </g>
 
-<path fill="#C8A24A" fill-rule="evenodd" d="M48 64 L94 106 L128 118 L162 106 L208 64 L196 112 L218 152 L196 202 L160 194 L154 232 L128 246 L102 232 L96 194 L60 202 L38 152 L60 112 Z M121 122 L135 122 L170 178 L150 178 L145 170 L111 170 L106 178 L86 178 Z M128 146 L138.6 162 L117.4 162 Z M64 130 L102 140 L100 152 L62 142 Z M192 130 L154 140 L156 152 L194 142 Z"/>
+  <!-- FOIL SEPARATION — hot stamp, one shade. Foil onto a single opaque spot
+       black (not a 240% CMYK build) and never over a cured varnish; varnish
+       after foiling, not before. Confirm adhesion on a draw-down. -->
+  <g id="foil" mask="url(#aperture)">
+    <g transform="translate(22.668 22) scale(0.025)">
+
+<g fill="none" stroke="#C8A24A" stroke-width="17" stroke-linejoin="round" stroke-linecap="round">
+<path d="M54 68 L98 110 L128 122 L158 110 L202 68 L192 118 L210 154 L186 194 L154 188 L148 224 L128 238 L108 224 L102 188 L70 194 L46 154 L64 118 Z"/>
+<path d="M88 145 L106 150"/>
+<path d="M168 145 L150 150"/>
+</g>
 
     </g>
-    <g transform="translate(18.988 29.3) scale(0.036)">
+    <g transform="translate(18.988 29.8) scale(0.036)">
 
   <g fill="#C8A24A">
     <path transform="translate(0 0)" d="M30.5 0 H45.5 L76 100 H0 Z M38 26 L58 100 H18 Z" fill-rule="evenodd"/>
@@ -32,15 +51,6 @@
     </g>
     <rect x="16.918" y="5" width="18" height="14"
       rx="3" fill="none" stroke="#C8A24A" stroke-width="0.3"/>
-    <text x="7" y="35.9" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
-      font-size="2.3" letter-spacing="0.4">COMPOUND</text>
-    <rect x="35.53" y="35.2" width="14.31" height="0.18" fill="#33302B"/>
-    <text x="7" y="41.2" fill="#8A8378" font-family="Helvetica, Arial, sans-serif"
-      font-size="2.3" letter-spacing="0.4">RECONSTITUTED</text>
-    <rect x="35.53" y="40.5" width="14.31" height="0.18" fill="#33302B"/>
-    <rect x="7" y="44.6" width="42.84" height="0.18" fill="#33302B"/>
-    <text x="7" y="47.6" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="1.85" letter-spacing="0.26">STORE 2–8 °C · DO NOT FREEZE</text>
-    <text x="7" y="50.8" fill="#8A8378" font-family="Helvetica, Arial, sans-serif" font-size="2.25" letter-spacing="0.26">FOR RESEARCH USE ONLY</text>
   </g>
 
   <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->

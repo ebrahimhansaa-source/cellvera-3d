@@ -4,7 +4,12 @@ Read `SPEC.md` first: it carries the production numbers and the five
 measurements needed to make these files final.
 
 ```
-marks/     mark-alpha.svg       wolf whose brow + muzzle form a capital A
+CHOSEN: Clinical mark, noir + gold. See sheet.html and SPEC.md section 8.
+
+marks/     mark-clinical.svg    CHOSEN — display cut, 12mm and above
+           mark-clinical-sm.svg CHOSEN — small cut, below 12mm (foil-tuned)
+           lockup-*.svg         the three approved lockups
+           mark-alpha.svg       wolf whose brow + muzzle form a capital A
            mark-apex.svg        solid front-facing wolf head
            mark-clinical.svg    single-weight monoline wolf
            mark-alpha-bold.svg  the A taken to its maximum
@@ -30,6 +35,7 @@ anywhere in the artwork.
 
 ```bash
 node brand/sticker.mjs config.json out.svg
+node brand/lockup.mjs horizontal <mark> <wordmark> out.svg [--clearspace]
 ```
 
 `config.json` takes the measured pen geometry. The generator refuses to emit a

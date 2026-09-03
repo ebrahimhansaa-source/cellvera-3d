@@ -137,3 +137,83 @@ These files deliberately carry **no NDC, no Rx-only legend, no approval number,
 and no manufacturer identifier**. Those fields are left blank for whoever is
 legally responsible for the product to complete. The foot carries a research-use
 statement and storage conditions only.
+
+## 8. The gold, and the black
+
+The mark is foiled, not printed. Everything in this section is why.
+
+### Process: hot foil
+At 100-2000 pieces, hot stamping is the call. An engraved magnesium die runs
+roughly $80-400 with a 3-7 working day lead, and magnesium's weakness (wear) is
+irrelevant at this volume. It also gives a 60-120 um deboss, so the gold is a
+thing you can feel through the label rather than just a colour.
+
+**Hot foil is stamped last, on top of the cured black, so it needs no knockout.**
+Cold foil is the opposite: it is laid down first and the black must be knocked
+out and registered to it. At our 0.43 mm stroke, cold foil's +/-0.10-0.15 mm
+register error is 25-35% of a stroke width and puts a visible silver halo down
+one side of every line. **Hot foil, not cold.** That single difference decides it.
+
+### Line minimums (hot foil)
+
+| | Absolute floor | Safe working | Specify for a brand mark |
+|---|---|---|---|
+| Positive line | 0.20 mm | 0.35 mm | **0.40 mm** |
+| Gap between foil strokes / reversed detail | 0.20 mm | 0.40 mm | **0.40 mm** |
+
+Sources cluster tightly: die houses publish 0.10 mm (brass/copper) to 0.20 mm
+(magnesium) as a *die-capability* floor; converters recommend 0.20 mm; Foilco
+put pristine results at 1 pt = 0.353 mm. The 0.40 mm figure is the one to design
+to, because a die floor is not a quality target.
+
+**What this did to the artwork.** The Clinical mark at 6.5 mm on the pen:
+
+- Display cut stroke = 0.330 mm — **below the safe working minimum. Not usable.**
+- Small cut stroke = 0.432 mm — clears it.
+- But the heavier stroke closed the gap between the eye slots and the head
+  outline to **0.159 mm, under the absolute floor** — the foil would bridge there
+  and the eyes would fill in solid.
+- So the small cut also has its **eye slots shortened by 36%**, opening that gap
+  to **0.420 mm**. That is the whole reason the two cuts differ by more than
+  stroke weight, and why the small cut is not just the display cut scaled.
+
+Re-run the check with `python3` against `brand/marks/` if the mark is ever
+edited; the tightest clearance is not somewhere you would think to look.
+
+### Gold
+- **Target: PANTONE 872 C** (873 C if you want it warmer). The coated metallic
+  run is 871-877 C, walking yellow to copper; 874-876 read bronze on a black
+  ground and go muddy. Do not spec off a screen or a converted hex.
+- No Pantone chip predicts a foil. They are pigmented offset inks on paper; foil
+  is vacuum-metallised aluminium. **A physical draw-down on the actual face stock
+  must be signed off before anything runs.**
+- Foil families that are real and orderable: **Kurz LUXOR/ALUFIN** (MSU for mixed
+  substrates; e.g. LUXOR MTC/MHC 220 is a widely stocked bright gold), **API**,
+  **Crown Roll Leaf** (Satin and Matt grades flagged for narrow-web label
+  presses), **Univacco**, **Foilco** (UK). The coating code is the converter's
+  choice, driven by substrate and press - not the brand's.
+- **If foil is genuinely off the table**, do not use a flat CMYK tint; that is
+  how a premium job ends up mustard. Build a three-stop gradient - highlight
+  C5 M10 Y42 K0, body C18 M32 Y80 K4, shadow C38 M55 Y100 K22 - with one light
+  direction across the whole range, plus a spot gloss varnish restricted to the
+  gold shapes. The varnish is where the metal feel comes from; without it the
+  build is inert.
+
+### Black
+- Use a **dedicated opaque spot black**, run solid, double-hit if offered. One
+  plate: no misregistration fringe, no moire, no trapping.
+- If a CMYK build is unavoidable, pull it slightly warm so the gold does not read
+  green against it: **C50 M42 Y42 K100 (234% TAC)**. Do not go warmer.
+- Ceiling 240% on film. On a digital press, rich black is usually the wrong call
+  - K alone is already dense. Ask the converter for their profile and honour it.
+- **Never foil over a cured varnish or a heavy ink build.** Sequence: black,
+  then foil, then varnish. Confirm with the converter before artwork is released.
+
+### Two things that only show up on the real object
+- **Gold has no single appearance on a cylinder.** On a 16 mm barrel the foil
+  reads as a bright band down the middle and goes dead brown-grey where the
+  surface turns away. Your gold only exists on the front-facing 90-120 degrees -
+  which is exactly where the lockup is placed. **Never approve a pen label lying
+  flat.**
+- **Test the smallest gold element on the draw-down**, not just the solid. Here
+  that is the eye slots, at 0.42 mm.

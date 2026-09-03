@@ -94,7 +94,13 @@ if (violations.length) {
   process.exit(1)
 }
 
-const T = []
+const T = []            // printed ink
+const F = []            // foil separation — gold is metal, never a CMYK build
+// Hot foil is stamped LAST, on top of the cured black, so it needs no knockout.
+// (Cold foil is laid first and would need the black knocked out and registered
+// to it — at a 0.43mm stroke that is a guaranteed halo. Hot foil, not cold.)
+const METALLIC = colorway === 'noir'
+const put = (el, gold) => (gold && METALLIC ? F : T).push(el)
 if (colorway === 'obsidian') {
   const gs = (H * 0.46) / 256
   T.push(`    <g transform="translate(${mm(front - (256 * gs) / 2)} ${mm(bodyTop - 1)}) scale(${mm(gs)})">
@@ -113,12 +119,12 @@ ${recolour(inner(wordSrc), colorway === 'noir' ? PAL.fg : PAL.ink)}
   y += wordCap
 } else {
   // stacked lockup, centred on the front face
-  T.push(`    <g transform="translate(${mm(front - markSize / 2)} ${mm(y)}) scale(${mm(markScale)})">
+  put(`    <g transform="translate(${mm(front - markSize / 2)} ${mm(y)}) scale(${mm(markScale)})">
 ${recolour(inner(markSrc), PAL.fg)}
-    </g>`)
-  T.push(`    <g transform="translate(${mm(front - wordW / 2)} ${mm(y + markSize + 1.3)}) scale(${mm(wordScale)})">
+    </g>`, true)
+  put(`    <g transform="translate(${mm(front - wordW / 2)} ${mm(y + markSize + 1.3)}) scale(${mm(wordScale)})">
 ${recolour(inner(wordSrc), colorway === 'noir' ? PAL.fg : PAL.ink)}
-    </g>`)
+    </g>`, true)
   y += markSize + 1.3 + wordCap
 }
 
@@ -128,8 +134,8 @@ if (PAL.band) {
 }
 // keyline 1mm outside the cut, so a registration error lands inside a frame the
 // eye reads as a design element rather than as a mistake
-T.push(`    <rect x="${mm(apX - 1)}" y="${mm(apY - 1)}" width="${mm(apW + 2)}" height="${mm(apH + 2)}"
-      rx="${mm(apertureR + 1)}" fill="none" stroke="${PAL.fg}" stroke-width="0.3"/>`)
+put(`    <rect x="${mm(apX - 1)}" y="${mm(apY - 1)}" width="${mm(apW + 2)}" height="${mm(apH + 2)}"
+      rx="${mm(apertureR + 1)}" fill="none" stroke="${PAL.fg}" stroke-width="0.3"/>`, true)
 
 // --- fields ----------------------------------------------------------------
 y += 3.0
@@ -185,6 +191,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${mm(W + bleed * 2)}
     <rect x="${-bleed}" y="${-bleed}" width="${mm(W + bleed * 2)}" height="${mm(H + bleed * 2)}" fill="${PAL.bg}"/>
 ${T.join('\n')}
   </g>
+${F.length ? `
+  <!-- FOIL SEPARATION — hot stamp, one shade. Foil onto a single opaque spot
+       black (not a 240% CMYK build) and never over a cured varnish; varnish
+       after foiling, not before. Confirm adhesion on a draw-down. -->
+  <g id="foil" mask="url(#aperture)">
+${F.join('\n')}
+  </g>` : ''}
 
   <!-- CutContour: 100% magenta, set to spot + overprint in the print file -->
   <g id="dieline" fill="none" stroke="#FF00FF" stroke-width="0.25">
