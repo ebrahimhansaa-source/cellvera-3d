@@ -27,7 +27,7 @@ const {
   apertureR = 2,             // R2.0 minimum — square corners tear
   windowCentreFromTop,       // measured: label's rear edge to window centre, mm
   markFile, markSize, wordFile, wordCap,
-  name, colorway, fields = ['COMPOUND', 'CONCENTRATION', 'LOT', 'EXP'],
+  name, colorway, product = '', productCap = 4.4, fields = [],
 } = cfg
 
 const C = Math.PI * penDia
@@ -68,7 +68,7 @@ const wordSrc = readFileSync(wordFile, 'utf8')
 const wordW = vbW(wordSrc) * (wordCap / 100)
 const wordScale = wordCap / 100
 
-const FONT = 'font-family="Helvetica, Arial, sans-serif"'
+const FONT = `font-family="${cfg.typeface || 'Archivo, Helvetica, Arial, sans-serif'}"`
 const TYPE = { label: 2.3, foot: 2.25 }    // ≥6pt — the reverse-out print floor
 const capW = (s, size, ls) => s.length * (size * 0.70 + ls)
 
@@ -84,7 +84,9 @@ const measure = W - endClear * 2
 
 const lockH = crestAbove ? wordCap : markSize + 1.3 + wordCap
 const fieldPitch = 4.0
-const needBody = lockH + 2.8 + fields.length * fieldPitch
+// lockup, 3.0 gap, rule, 2.4 gap, product cap, 1.5 tail
+const productBlock = product ? 6.9 + productCap : 0
+const needBody = lockH + (product ? 0 : 2.8) + productBlock + fields.length * fieldPitch
 if (footTop - bodyTop < needBody) {
   violations.push(`content needs ${needBody.toFixed(1)}mm below the aperture, label offers ${(footTop - bodyTop).toFixed(1)}mm` +
     ` — raise labelH, or drop a field (currently ${fields.length})`)
@@ -138,8 +140,17 @@ put(`    <rect x="${mm(apX - 1)}" y="${mm(apY - 1)}" width="${mm(apW + 2)}" heig
       rx="${mm(apertureR + 1)}" fill="none" stroke="${PAL.fg}" stroke-width="0.3"/>`, true)
 
 // --- fields ----------------------------------------------------------------
+if (product) {
+  y += 3.0
+  T.push(`    <rect x="${mm(front - 12)}" y="${mm(y)}" width="24" height="0.16" fill="${PAL.rule}"/>`)
+  y += 2.4 + productCap
+  T.push(`    <text x="${front}" y="${mm(y)}" text-anchor="middle" fill="${PAL.ink}" ${FONT}
+      font-size="${mm(productCap / 0.717)}" font-weight="500" letter-spacing="${mm(productCap * 0.07)}">${product}</text>`)
+  y += 1.5
+}
+
 y += 3.0
-const gutter = Math.max(...fields.map((f) => capW(f, TYPE.label, 0.4))) + 2.4
+const gutter = fields.length ? Math.max(...fields.map((f) => capW(f, TYPE.label, 0.4))) + 2.4 : 0
 const spread = Math.max(fieldPitch, (footTop - 3.4 - y) / Math.max(1, fields.length - 1))
 for (const label of fields) {
   T.push(`    <text x="${endClear}" y="${mm(y)}" fill="${PAL.sub}" ${FONT}

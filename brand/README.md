@@ -20,9 +20,11 @@ marks/     mark-clinical.svg    CHOSEN — display cut, 12mm and above
            mark-roundel.svg     apothecary seal
            mark-helix.svg       head drawn as a peptide chain
            wordmark-*.svg       outlined geometric wordmarks (no font needed)
-pen/       sticker-noir.svg     print files: #artwork / #dieline / #guides
+pen/       sticker-rtt30.svg    print file: #artwork / #foil / #dieline / #guides
+           sticker-noir.svg     earlier colourway variants
            sticker-clinical.svg
            sticker-obsidian.svg
+pdf/       ALPHA-Rtt30-pen-label.pdf  5pp: press / ink / foil / die / spec
 proof/     rendered proofs and pen mockups
 dossier.html                    the concept review page
 ```
@@ -36,6 +38,8 @@ anywhere in the artwork.
 ```bash
 node brand/sticker.mjs config.json out.svg
 node brand/lockup.mjs horizontal <mark> <wordmark> out.svg [--clearspace]
+node brand/separate.mjs sticker.svg outDir base   # press / ink / foil / die
+node brand/topdf.mjs in.svg out.pdf 62.84 60      # exact-size vector PDF
 ```
 
 `config.json` takes the measured pen geometry. The generator refuses to emit a

@@ -134,9 +134,14 @@ condensation blocks wet-out and the label releases days later.
 ## 7. Regulatory
 
 These files deliberately carry **no NDC, no Rx-only legend, no approval number,
-and no manufacturer identifier**. Those fields are left blank for whoever is
-legally responsible for the product to complete. The foot carries a research-use
-statement and storage conditions only.
+and no manufacturer identifier**. The foot carries a research-use statement and
+storage conditions only.
+
+The label states the product (**Rtt30**) as printed copy rather than as a ruled
+field. That is the better call on a laminated face — ink written on an
+overlaminate smears — but it does mean the label is product-specific: a
+different compound is a different die-free artwork change, not a pen stroke.
+`product` in the sticker config sets it, and the layout re-solves around it.
 
 ## 8. The gold, and the black
 
@@ -217,3 +222,35 @@ edited; the tightest clearance is not somewhere you would think to look.
   flat.**
 - **Test the smallest gold element on the draw-down**, not just the solid. Here
   that is the eye slots, at 0.42 mm.
+
+
+## 9. PDF handoff
+
+`brand/pdf/ALPHA-Rtt30-pen-label.pdf` — five pages, vector, Archivo embedded as
+a subset:
+
+| Page | Size | Contents |
+|---|---|---|
+| 1 Press | 62.84 x 60 mm | Artwork + foil + die line together. Position reference, not a separation. |
+| 2 Ink | 62.84 x 60 mm | What the press prints: black ground and secondary type. |
+| 3 Foil | 62.84 x 60 mm | Stamping-die artwork, solid on white. |
+| 4 Die | 62.84 x 60 mm | Cut path only. Map to a spot named `CutContour`, stroke only, overprint on. |
+| 5 Spec | A4 | Geometry, material, foil and black, and the two RFQ line items. |
+
+Separations are supplied as pages because a PDF written by a browser engine
+cannot carry spot channels or layers. The **SVG remains the editable master** —
+`brand/pen/sticker-rtt30.svg` has `#artwork`, `#foil`, `#dieline` and `#guides`
+as real groups.
+
+**Colour in the PDF is RGB.** Convert against the converter's own ICC profile;
+the gold on page 1 is a foil *reference*, not a printable build. This is
+consistent with section 5: build CMYK against their profile, not against a
+generic one.
+
+Regenerate after any artwork change:
+
+```bash
+node brand/sticker.mjs config.json brand/pen/sticker-rtt30.svg
+node brand/separate.mjs brand/pen/sticker-rtt30.svg /tmp/sep rtt30
+node brand/topdf.mjs /tmp/sep/rtt30-press.svg out.pdf 62.84 60
+```
